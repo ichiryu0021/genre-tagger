@@ -1,0 +1,14 @@
+# 运行时产物
+node_modules/
+dist/
+data/
+packaging/
+
+# 大文件：模型从上游 vendor\genre-police\assets\models 复制（见 scripts\build-portable.ps1）
+assets/models/*.onnx
+
+# 编译产物
+shell/bin/
+shell/obj/
+*.user
+.vs/

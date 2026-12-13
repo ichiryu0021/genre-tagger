@@ -1,0 +1,7 @@
+﻿{
+  "version": "0.2.0",
+  "repo": "ichiryu0021/genre-police-autovj",
+  "assetPattern": "GenreTagger-Setup-",
+  "tagPrefix": "v",
+  "homepage": "https://github.com/ichiryu0021/genre-police-autovj"
+}

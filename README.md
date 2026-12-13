@@ -1,4 +1,9 @@
-<h1 align="center">Genre Police AutoVJ</h1>
+﻿<h1 align="center">Genre Police AutoVJ</h1>
+
+> 本 fork 另含一个独立的**离线曲风标注工具**：[genre-tagger/](genre-tagger/)。
+> 它复用本项目的 Discogs-EffNet 曲风模型与判定规则，可对本地音乐批量测算曲风并写入 ID3/Vorbis 标签，
+> 带安装包与 GitHub 自动更新。详见 [genre-tagger/README.md](genre-tagger/README.md)。
+
 
 <p align="center">面向 DJ 现场演出的自动曲风视觉工具</p>
 
@@ -121,3 +126,4 @@ npm run dist
 问题和建议可以在共享仓库的 [Issues](../../issues) 中提交，请附上版本号、Windows 版本和复现步骤；可附软件导出的诊断报告，但不要公开原始音频、私人曲库或任何凭据。
 
 本项目代码采用 [MIT License](LICENSE)。上游项目、第三方字体、运行库、模型和视频输出组件适用各自许可证，详情见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。Discogs-EffNet 模型使用独立的非商业许可。
+

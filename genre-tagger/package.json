@@ -1,0 +1,23 @@
+﻿{
+  "name": "genre-tagger",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Audio-genre measurement for local music files (Discogs-EffNet + genre-police rules), writing back to metadata",
+  "type": "commonjs",
+  "main": "src/server.cjs",
+  "scripts": {
+    "start": "node src/server.cjs",
+    "cli": "node src/cli.cjs",
+    "shell": "dotnet run --project shell/GenreTagger.Shell.csproj",
+    "test:compare": "node src/cli.cjs compare"
+  },
+  "dependencies": {
+    "music-metadata": "^11.9.0",
+    "node-taglib-sharp": "^6.0.3",
+    "onnxruntime-node": "^1.31.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+
