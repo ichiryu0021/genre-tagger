@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>曲风测算 · Genre Tagger</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">♪</span>
+      <div>
+        <h1>曲风测算</h1>
+        <p>Discogs-EffNet · Genre Police 规则</p>
+      </div>
+    </div>
+    <div class="chips" id="health">
+      <span class="chip">检测中…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="column left">
+      <div class="panel" id="setupPanel">
+        <div class="panel-head">
+          <h2>分析范围</h2>
+          <button class="link" id="btnClear">清空</button>
+        </div>
+        <textarea id="paths" spellcheck="false"
+          placeholder="每行一个：目录 / 音频文件 / .m3u 或 .txt 列表&#10;例如：D:\Music\New"></textarea>
+        <div class="row gap">
+          <button class="ghost" id="pickFolder">浏览文件夹…</button>
+          <button class="ghost" id="btnCount">统计数量</button>
+          <span class="muted" id="scanInfo"></span>
+        </div>
+
+        <div class="options">
+          <label class="switch">
+            <input type="checkbox" id="optWrite" />
+            <span>写入 GENRE 标签</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="optOffline" />
+            <span>离线（不查在线目录）</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="optOnlyMissing" />
+            <span>只处理没有标签的</span>
+          </label>
+          <label class="field">上限
+            <input type="number" id="optLimit" min="0" step="1" value="0" />
+          </label>
+          <label class="field">批大小
+            <input type="number" id="optBatch" min="1" max="32" step="1" value="8" />
+          </label>
+        </div>
+
+        <div class="row gap actions">
+          <button class="primary" id="btnStart">开始分析</button>
+          <button id="btnStop" disabled>停止</button>
+        </div>
+        <p class="hint" id="hint">默认是预演：只分析不写文件。勾选“写入”后才会改标签，且每次写入前都会备份。</p>
+      </div>
+
+      <div class="panel" id="summaryPanel">
+        <div class="panel-head"><h2>本次结果</h2></div>
+        <div class="cards" id="cards">
+          <div class="card"><span class="k">已处理</span><b id="cProcessed">0</b></div>
+          <div class="card"><span class="k">写入</span><b id="cWritten">0</b></div>
+          <div class="card"><span class="k">细分风格</span><b id="cStyle">0</b></div>
+          <div class="card"><span class="k">大流派</span><b id="cFamily">0</b></div>
+          <div class="card"><span class="k">待复核</span><b id="cUncertain">0</b></div>
+          <div class="card"><span class="k">冲突</span><b id="cConflict">0</b></div>
+        </div>
+        <div class="dist" id="dist"></div>
+        <div class="row gap">
+          <a class="button ghost" id="btnCsv" aria-disabled="true">导出 CSV</a>
+          <a class="button ghost" id="btnJson" aria-disabled="true">导出 JSON</a>
+          <button class="ghost" id="btnRestore">恢复本次备份</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="column right">
+      <div class="panel progress-panel">
+        <div class="progress-head">
+          <div>
+            <div class="phase" id="phase">待机</div>
+            <div class="muted" id="phaseFile"></div>
+          </div>
+          <div class="percent" id="percent">0%</div>
+        </div>
+        <div class="bar"><div class="fill" id="barFill"></div></div>
+        <div class="row gap small muted">
+          <span id="counters">0 / 0</span>
+          <span id="eta"></span>
+        </div>
+      </div>
+
+      <div class="panel table-panel">
+        <div class="panel-head">
+          <h2>明细</h2>
+          <div class="filters">
+            <input id="search" placeholder="搜索文件名 / 歌手 / 曲风" />
+            <select id="filterStatus">
+              <option value="">全部状态</option>
+              <option value="written">已写入</option>
+              <option value="would-write">待写入</option>
+              <option value="unchanged">已一致</option>
+              <option value="skip-unknown">未定</option>
+              <option value="failed">失败</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="rows">
+            <thead>
+              <tr>
+                <th style="width:46px">#</th>
+                <th style="width:86px">状态</th>
+                <th style="width:180px">曲风</th>
+                <th style="width:110px">置信度</th>
+                <th style="width:150px">原标签</th>
+                <th>文件</th>
+                <th style="width:74px">用时</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="empty" id="empty">还没有结果。选好范围后点“开始分析”。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-inner">
+      <button class="close" id="drawerClose">×</button>
+      <h3 id="drawerTitle">详情</h3>
+      <div id="drawerBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
